@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { 
+            background-color: rgb(248, 126, 195); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            font-family: sans-serif;
+        }
+        
+        .content {
+            background: rgba(255, 255, 255, 0.25); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            padding-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .title { text-align: center; padding: 30px 0 20px; color: #444; font-weight: bold; font-size: 24px; }
+        .input-group { position: relative; margin: 0 20px 15px; }
+        label { display: block; margin-bottom: 5px; color: #444; font-weight: 500; }
+        
+        .user-input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 1px solid rgb(254, 139, 214);
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .user-input:focus { border: 2px solid #ff88be; box-shadow: 0 0 10px rgba(162, 61, 97, 0.3); }
+
+        .toggle-icon { position: absolute; right: 15px; top: 35px; cursor: pointer; color: rgb(37, 36, 37); }
+
+        input[type="checkbox"] { accent-color: #ff3399; cursor: pointer; width: 18px; height: 18px; vertical-align: middle; }
+
+        .register-btn { 
+            width: 90%; margin: 15px 20px; border: none; 
+            background-color: rgb(245, 62, 138); color: white; 
+            padding: 12px; border-radius: 5px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 51, 153, 0.3);
+            transition: 0.3s;
+        }
+
+        .register-btn:hover { background-color: #042525; }
+
+        .register-group { margin: 10px 20px; }
+        .register-group span { color: rgb(245, 62, 138); font-weight: bold; cursor: pointer; }
+        .register-group span:hover { color: #eb2c5f; text-decoration: underline; }
+
+        .footer-text { text-align: center; padding: 10px; color: #444; }
+        .footer-text a { color: rgb(245, 62, 138); font-weight: bold; text-decoration: none; }
+        .footer-text a:hover { color: #eb2c5f; text-decoration: underline; }
+        .result{
+            text-align: end;
+            font-size: 20px;
+            padding: 0px 10px;
+        }
+        .error{
+            color:red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content" id="registerBox">
+        <div class="title">Calculator</div>
+
+
+        <form id="regForm">
+            <div class="input-group">
+                <label>Number one:</label>
+                <input type="number" id="firstNumber" class="user-input" placeholder="Enter first Number...">
+                <small class="error" id="numOneError">Number one is required!</small>
+            </div>
+
+            <div class="input-group">
+                <label>Number two:</label>
+                <input type="number" id="secNumber"class="user-input" placeholder="Enter second Number...">
+                <small class="error" id="numTwoError">Number two is required!</small>
+
+            </div>
+
+            <div class="input-group">
+                <label>Operators</label>
+<select class="user-input" id="operation"> 
+    <option value="empty">Choose options....</option>
+        <option value="add">+</option>
+    <option value="minus">-</option>
+    <option value="multiply">*</option>
+    <option value="division">/</option>
+
+</select>
+        <small class="error"id="operatorError">Operator is required!</small>
+
+            </div>
+
+            
+
+           
+        <div class="button-group">
+            <button type="button" id="btnCalculate"class="register-btn">Calculate</button>
+        </form></div>
+                    <div class="result" id="result">0000</div>
+
+        </div>
+
+
+<script>
+   
+let btn=document.getElementById("btnCalculate");
+let result=document.getElementById("result");
+let numOneError=document.getElementById("numOneError");
+let numTwoError=document.getElementById("numTwoError");
+let operatorError=document.getElementById("operatorError");
+let finalResult;
+let numOneStatus,numTwoStatus,operatorStatus=false;// ok false
+numOneError.style.display="none";
+numTwoError.style.display="none";
+operatorError.style.display="none";
+
+btn.addEventListener("click",function(){
+     let num1= document.getElementById("firstNumber");
+let num2= document.getElementById("secNumber");
+let operator=document.getElementById("operation");
+
+checkValidation(num1,num2,operator);
+if(
+    numOneStatus==false &&
+    numTwoStatus==false &&
+    operatorStatus==false
+
+){
+
+   num1= parseInt(num1.value);
+      num2= parseInt(num2.value);
+
+switch(operator.value){
+    case "add":
+        finalResult= num1 + num2;
+        break;
+         case "minus":
+        finalResult= num1 - num2;
+        break;
+         case "multiply":
+        finalResult= num1  * num2;
+        break;
+         case "division":
+        finalResult= num1 / num2;
+        break;
+         case "default":
+            console.log("operation error");
+        break;
+}
+result.innerHTML=finalResult;
+}
+});
+
+function checkValidation(num1,num2,operator){
+    if(num1.value==""|| num1.value==null||num1.value==undefined){
+    numOneError.style.display="block";
+    numOneStatus=true;
+}else{
+    numOneError.style.display="none";
+        numOneStatus=false;
+
+}
+if(num2.value==""|| num2.value==null||num2.value==undefined){
+    numTwoError.style.display="block";
+        numTwoStatus=true;
+
+}else{
+    numTwoError.style.display="none";
+            numTwoStatus=false;
+
+}
+if(operator.value=="empty"){
+    operatorError.style.display="block";
+            operatorStatus=true;
+
+}else{
+    operatorError.style.display="none";
+            operatorStatus=false;
+
+}
+}
+</script>
+</body>
+</html>
